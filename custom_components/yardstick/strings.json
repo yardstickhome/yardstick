@@ -3,10 +3,33 @@
     "step": {
       "user": {
         "title": "Add Yardstick",
+        "description": "Which Yardstick brings your Yarbo into Home Assistant?",
+        "menu_options": {
+          "installed": "Yardstick (installed)",
+          "anywhere": "Yardstick Anywhere"
+        }
+      },
+      "installed": {
+        "title": "Add Yardstick",
         "description": "Enter the address of the computer running Yardstick on your network.",
         "data": {
           "host": "Host",
           "port": "Port"
+        }
+      },
+      "anywhere": {
+        "title": "Add Yardstick Anywhere",
+        "description": "Home Assistant on Yardstick Anywhere is part of Premium. Make a key in Yardstick Anywhere, under Settings, Home Assistant, and paste it here.",
+        "data": {
+          "url": "Address",
+          "key": "Key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Yardstick Anywhere needs a new key",
+        "description": "Yardstick Anywhere stopped accepting the key Home Assistant has. Make a new one in Yardstick Anywhere, under Settings, Home Assistant, and paste it here.",
+        "data": {
+          "key": "Key"
         }
       },
       "zeroconf_confirm": {
@@ -16,10 +39,17 @@
     },
     "error": {
       "cannot_connect": "Could not reach Yardstick at that address. Check that it is running and on the same network.",
-      "licence": "This Yardstick needs an active licence to feed Home Assistant."
+      "licence": "This Yardstick needs an active licence to feed Home Assistant.",
+      "cannot_connect_anywhere": "Could not reach Yardstick Anywhere at that address. Check the address and try again.",
+      "https_required": "The address must start with https://. Home Assistant never sends your key over an unencrypted connection.",
+      "invalid_key": "Yardstick Anywhere did not accept that key. Copy it again from Settings, Home Assistant, or make a new one there.",
+      "premium": "Home Assistant is part of Yardstick Anywhere Premium. Choose Premium under Subscription in Settings, then try again."
     },
     "abort": {
-      "already_configured": "This Yardstick is already set up."
+      "already_configured": "This Yardstick is already set up.",
+      "license": "This Yardstick needs an active license to feed Home Assistant. Renew it in Yardstick, then reload this integration.",
+      "reauth_successful": "Yardstick Anywhere accepted the new key.",
+      "wrong_account": "That key belongs to a different Yardstick Anywhere account than this one."
     }
   }
 }

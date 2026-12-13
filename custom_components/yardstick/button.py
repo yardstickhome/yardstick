@@ -19,6 +19,8 @@ class YardstickButtonDescription(ButtonEntityDescription):
     action: str
 
 
+# No Find (sound) button: no Yarbo firmware answers the buzzer command, so
+# Yardstick no longer sends it (src/yardstick/heads.py).
 BUTTONS: tuple[YardstickButtonDescription, ...] = (
     YardstickButtonDescription(
         key="dock", name="Send home", icon="mdi:home-import-outline", action="dock"),
@@ -26,8 +28,6 @@ BUTTONS: tuple[YardstickButtonDescription, ...] = (
         key="pause", name="Pause", icon="mdi:pause", action="pause"),
     YardstickButtonDescription(
         key="resume", name="Resume", icon="mdi:play", action="resume"),
-    YardstickButtonDescription(
-        key="find", name="Find (sound)", icon="mdi:bullhorn", action="buzzer"),
     YardstickButtonDescription(
         key="stop", name="Stop", icon="mdi:stop", action="halt"),
 )

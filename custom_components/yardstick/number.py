@@ -30,10 +30,13 @@ class YardstickNumberDescription(NumberEntityDescription):
 # switch: the command that stops it now travels through the owner's Yarbo
 # account and could arrive late, so Yardstick refuses it from Home Assistant.
 NUMBERS: tuple[YardstickNumberDescription, ...] = (
+    # In inches, the unit Yardstick's blade-height command takes
+    # (src/yardstick/control.py blade_height); 0.8 to 4.0 in is the Mower Pro's travel,
+    # and an M1's starts at 1.2 in (native_min_value below).
     YardstickNumberDescription(
         key="blade_height", name="Blade height", icon="mdi:arrow-expand-vertical",
-        action="blade-height", native_min_value=0, native_max_value=100,
-        native_step=1, mode=NumberMode.BOX),
+        action="blade-height", native_min_value=0.8, native_max_value=4.0,
+        native_step=0.1, native_unit_of_measurement="in", mode=NumberMode.BOX),
     YardstickNumberDescription(
         key="head_lift", name="Head lift", icon="mdi:arrow-up-down",
         action="head-lift", native_min_value=0, native_max_value=64,
@@ -66,6 +69,16 @@ class YardstickNumber(YardstickEntity, NumberEntity):
         self.entity_description = description
         self._attr_unique_id = f"{self._serial}_{description.key}"
         self._value: float | None = None
+
+    @property
+    def native_min_value(self) -> float:
+        # Blade height starts where this robot's mower does: 1.2 in on an M1,
+        # 0.8 in on a Mower Pro. Yardstick reports it as blade_min_in (0.3.2).
+        if self.entity_description.key == "blade_height":
+            lowest = self._robot.get("blade_min_in")
+            if isinstance(lowest, (int, float)):
+                return float(lowest)
+        return self.entity_description.native_min_value
 
     @property
     def native_value(self) -> float | None:
